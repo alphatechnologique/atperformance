@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATPerformance — Fibra de Carbono, Ingeniería Inversa e Impresión 3D en Perú</title>
+<meta name="description" content="ATPerformance: piezas de fibra de carbono a medida, ingeniería inversa de piezas descontinuadas y prototipado 3D. Escaneo 3D de precisión. Diseñado y fabricado en Perú.">
+<link rel="canonical" href="https://atperformance.pe/">
+<meta property="og:title" content="ATPerformance — Performance diseñada, no improvisada">
+<meta property="og:description" content="Fibra de carbono real, ingeniería inversa y escaneo 3D, hechos en Perú.">
+<meta property="og:image" content="https://atperformance.pe/assets/Pieza1-Carbono-Macro.webp">
+<meta property="og:url" content="https://atperformance.pe/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,600;1,700&family=Saira+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--negro:#0A0A0A;--gunmetal:#2B2E34;--plata:#A7A9AC;--blanco:#EDEDED;--rojo:#E10600}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--negro);color:var(--blanco);font-family:'Saira Condensed',sans-serif;font-size:18px;line-height:1.5}
+  h1,h2,h3{font-family:'Chakra Petch',sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.5px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;background:rgba(10,10,10,.95);border-bottom:1px solid #222;z-index:50}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  nav img{height:50px}
+  nav a{color:var(--plata);text-decoration:none;margin-left:22px;text-transform:uppercase;font-size:.9rem;letter-spacing:1px}
+  nav a.cta{color:#fff;background:var(--rojo);padding:8px 18px;font-family:'Chakra Petch',sans-serif;font-style:italic;font-weight:700}
+  .hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(rgba(10,10,10,.78),rgba(10,10,10,.92)),url('assets/Pieza1-Carbono-Macro.webp') center/cover;border-bottom:2px solid var(--rojo)}
+  .hero h1{font-size:clamp(2rem,5vw,3.6rem)}
+  .hero h1 span{color:var(--plata)}
+  .hero .tag{color:var(--rojo);font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;margin-top:12px}
+  .hero .sub{color:var(--plata);max-width:640px;margin-top:16px;font-size:1.15rem}
+  .btn{display:inline-block;padding:14px 34px;font-family:'Chakra Petch',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;text-decoration:none;font-size:1rem;letter-spacing:1px}
+  .btn-rojo{background:var(--rojo);color:#fff}
+  .btn-borde{border:1.5px solid var(--plata);color:var(--plata)}
+  .cta-row{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap}
+  section{padding:76px 0}
+  .kicker{color:var(--rojo);text-transform:uppercase;letter-spacing:3px;font-weight:600;font-size:.9rem}
+  h2{font-size:2rem;margin:8px 0 36px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .card{background:var(--gunmetal);border-top:3px solid var(--rojo);display:flex;flex-direction:column}
+  .card img{width:100%;height:170px;object-fit:cover}
+  .card .pad{padding:22px}
+  .card h3{font-size:1.1rem;margin-bottom:8px}
+  .card p{color:var(--plata);font-size:.98rem}
+  .card .precio{margin-top:auto;padding:0 22px 20px;font-family:'Chakra Petch',sans-serif;font-style:italic;font-weight:700;color:var(--blanco)}
+  .card .precio b{color:var(--rojo);font-size:1.2rem}
+  .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+  .paso{border-left:2px solid var(--plata);padding:4px 0 4px 18px}
+  .paso b{display:block;font-family:'Chakra Petch',sans-serif;font-style:italic;color:var(--rojo);font-size:1.6rem}
+  .franja{background:var(--gunmetal);text-align:center}
+  .franja h2{margin-bottom:14px}
+  .franja p{color:var(--plata);max-width:640px;margin:0 auto 30px}
+  footer{padding:36px 0;border-top:1px solid #3d4148;color:var(--plata);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .wa-float{position:fixed;right:22px;bottom:22px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:99}
+  .nota{font-size:.85rem;color:var(--plata);margin-top:18px}
+  @media (max-width:480px){nav a{margin-left:10px;font-size:.72rem}nav a.cta{padding:7px 12px}nav img{height:40px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <img src="assets/ATP-Logo-Oficial.png" alt="ATPerformance">
+  <div>
+    <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a class="cta" href="cotiza.html">Cotizar</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <img src="assets/ATP-Logo-Oficial.png" alt="ATPerformance" style="width:min(280px,65vw);margin-bottom:28px">
+  <h1>Performance diseñada,<br><span>no improvisada.</span></h1>
+  <p class="tag">Una sola obsesión: la precisión.</p>
+  <p class="sub">Fibra de carbono real, ingeniería inversa de piezas descontinuadas y prototipado 3D. Escaneado, diseñado y fabricado en Perú.</p>
+  <div class="cta-row">
+    <a class="btn btn-rojo" href="cotiza.html">Cotizar mi pieza</a>
+    <!-- Reemplazar 51922877190 con el WhatsApp Business ATP -->
+    <a class="btn btn-borde" href="https://wa.me/51922877190?text=Hola%20ATP%2C%20quiero%20cotizar%20una%20pieza">WhatsApp directo</a>
+  </div>
+</div></header>
+
+<section id="servicios"><div class="wrap">
+  <p class="kicker">Lo que hacemos</p>
+  <h2>Cuatro formas de recuperar o mejorar tu máquina</h2>
+  <div class="grid">
+    <div class="card"><img src="assets/Aleron-ATP.webp" alt="Alerón de fibra de carbono real"><div class="pad"><h3>Piezas de fibra de carbono</h3><p>Alerones, difusores, paneles e interiores en carbono real 3K twill, laminado por vacío. No vinil: ingeniería.</p></div><div class="precio">Desde <b>S/ 890</b></div></div>
+    <div class="card"><img src="assets/Pieza2-Shot1-Scanner.webp" alt="Escaneo 3D"><div class="pad"><h3>Escaneo 3D + diagnóstico</h3><p>Digitalizamos tu pieza con escáner de precisión y te decimos exactamente qué se puede fabricar, plazo y costo.</p></div><div class="precio">Regular S/ 250 · <b>Julio S/ 150</b> (descontable)</div></div>
+    <div class="card"><img src="assets/Pieza2-Shot3-FinalPart.webp" alt="Ingeniería inversa"><div class="pad"><h3>Ingeniería inversa</h3><p>¿Pieza descontinuada de tu auto o máquina? La escaneamos, rediseñamos y la fabricamos — igual o mejor que la original.</p></div><div class="precio">Réplicas desde <b>S/ 190</b></div></div>
+    <div class="card"><img src="assets/Aleron-CAD.webp" alt="Prototipado 3D"><div class="pad"><h3>Prototipado e impresión 3D</h3><p>Del CAD a la pieza física: prototipos, moldes y piezas funcionales. Diseño listo para manufactura (CNC en titanio, acero o aluminio vía partners).</p></div><div class="precio">Desde <b>S/ 190</b></div></div>
+  </div>
+</div></section>
+
+<section id="proceso" style="padding-top:0"><div class="wrap">
+  <p class="kicker">Nuestro proceso</p>
+  <h2>De escáner a pista</h2>
+  <div class="pasos">
+    <div class="paso"><b>01</b>Escaneo 3D de precisión (Creality Raptor)</div>
+    <div class="paso"><b>02</b>Rediseño CAD y validación</div>
+    <div class="paso"><b>03</b>Fabricación: impresión 3D, laminado de carbono o CNC</div>
+    <div class="paso"><b>04</b>Control de calidad y entrega</div>
+  </div>
+</div></section>
+
+<section id="precios" class="franja"><div class="wrap">
+  <p class="kicker">Precios de referencia</p>
+  <h2>Cada pieza es única. Estos son los puntos de partida.</h2>
+  <div class="grid" style="text-align:left">
+    <div class="card"><div class="pad"><h3>Alerón en carbono</h3><p>A medida, con diseño validado.</p></div><div class="precio">Desde <b>S/ 1,890</b></div></div>
+    <div class="card"><div class="pad"><h3>Panel / cubierta en carbono</h3><p>Cubiertas de motor, paneles, tapas.</p></div><div class="precio">Desde <b>S/ 890</b></div></div>
+    <div class="card"><div class="pad"><h3>Réplica de pieza descontinuada</h3><p>Impresa en polímero técnico, funcional.</p></div><div class="precio">Desde <b>S/ 190</b></div></div>
+    <div class="card"><div class="pad"><h3>Pieza metálica a medida</h3><p>Titanio, acero o aluminio. Diseño propio + manufactura certificada.</p></div><div class="precio"><b>Cotización</b> en 48 h</div></div>
+  </div>
+  <p class="nota">El escaneo/diagnóstico se descuenta del proyecto si fabricamos tu pieza. Si no podemos replicarla, no pagas la fabricación.</p>
+  <div style="margin-top:30px"><a class="btn btn-rojo" href="cotiza.html">Cotizar ahora</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 ATPerformance · atperformance.pe — división de Alpha Tech Solutions SAC · Lima, Perú</span>
+  <span>@atp.peru · Hecho en Perú. Medido, no copiado.</span>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/51922877190?text=Hola%20ATP" aria-label="WhatsApp">&#x1F4AC;</a>
+<!-- Pixel de Meta: pegar el código base aquí al publicar -->
+</body>
+</html>

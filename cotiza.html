@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotiza tu pieza — ATPerformance</title>
+<meta name="description" content="Solicita tu cotización de fibra de carbono, ingeniería inversa o escaneo 3D. Respondemos el mismo día.">
+<meta property="og:title" content="Cotiza tu pieza — ATPerformance">
+<meta property="og:description" content="Cotización sin compromiso. Respondemos el mismo día.">
+<meta property="og:image" content="https://atperformance.pe/assets/Pieza1-Carbono-Macro.webp">
+<link rel="canonical" href="https://atperformance.pe/cotiza.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Saira+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--negro:#0A0A0A;--gunmetal:#2B2E34;--plata:#A7A9AC;--blanco:#EDEDED;--rojo:#E10600}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--negro);color:var(--blanco);font-family:'Saira Condensed',sans-serif;font-size:18px;line-height:1.5}
+  .wrap{max-width:620px;margin:0 auto;padding:48px 24px}
+  h1{font-family:'Chakra Petch',sans-serif;font-style:italic;text-transform:uppercase;font-size:1.8rem}
+  .kicker{color:var(--rojo);text-transform:uppercase;letter-spacing:3px;font-weight:600;font-size:.9rem}
+  p.sub{color:var(--plata);margin-top:10px}
+  label{display:block;margin:18px 0 6px;color:var(--plata);text-transform:uppercase;font-size:.85rem;letter-spacing:1.5px}
+  input,select,textarea{width:100%;padding:12px;background:var(--gunmetal);border:1px solid #3d4148;color:var(--blanco);font-family:'Saira Condensed',sans-serif;font-size:1rem}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rojo)}
+  button{margin-top:26px;cursor:pointer;border:none;width:100%;padding:15px;background:var(--rojo);color:#fff;font-family:'Chakra Petch',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;font-size:1rem;letter-spacing:1px}
+  #form-err{display:none;margin-top:18px;color:var(--rojo)}
+  a{color:var(--plata)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Cotización sin compromiso</p>
+  <h1>Cuéntanos qué necesitas</h1>
+  <p class="sub">Respondemos el mismo día. Si tienes una foto de la pieza, tenla a mano para WhatsApp — acelera todo.</p>
+  <form id="atp-form">
+    <label for="firstname">Nombre*</label>
+    <input type="text" id="firstname" name="firstname" required>
+    <label for="email">Correo*</label>
+    <input type="email" id="email" name="email" required>
+    <label for="phone">WhatsApp / Teléfono*</label>
+    <input type="tel" id="phone" name="phone" required>
+    <label for="tipo">¿Qué necesitas?*</label>
+    <select id="tipo" name="tipo_de_proyecto" required>
+      <option value="">Selecciona…</option>
+      <option>Pieza de fibra de carbono a medida</option>
+      <option>Ingeniería inversa / pieza descontinuada</option>
+      <option>Escaneo 3D / diagnóstico (promo julio S/150)</option>
+      <option>Prototipado / impresión 3D</option>
+      <option>Pieza metálica a medida (titanio/acero/aluminio)</option>
+      <option>Proyecto para mi empresa (B2B)</option>
+    </select>
+    <label for="message">Describe tu pieza o proyecto</label>
+    <textarea id="message" name="message" rows="4" placeholder="Ej.: réplica de manija descontinuada de Datsun 510 / alerón para Subaru WRX…"></textarea>
+    <button type="submit">Enviar y recibir cotización</button>
+    <p id="form-err">Hubo un problema. Escríbenos por <a href="https://wa.me/51922877190">WhatsApp</a>.</p>
+  </form>
+</div>
+<script>
+// Formulario propio + HubSpot Forms API (regla: NUNCA embed de HubSpot).
+// TODO: crear form "ATP - Cotizaciones Web" en HubSpot y pegar el ID:
+const PORTAL_ID = "51517582";
+const FORM_ID = "PEGAR_FORM_ID_AQUI";
+document.getElementById("atp-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const fields = ["firstname","email","phone","tipo_de_proyecto","message"].map(name => {
+    const el = f.querySelector(`[name="${name}"]`);
+    return { name, value: el ? el.value : "" };
+  });
+  try {
+    const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({fields, context:{pageUri:location.href, pageName:document.title}})
+    });
+    if (!r.ok) throw new Error();
+    if (typeof fbq === "function") fbq("track","Lead");
+    location.href = "gracias.html";
+  } catch { document.getElementById("form-err").style.display = "block"; }
+});
+</script>
+</body>
+</html>
